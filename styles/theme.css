@@ -1,0 +1,11 @@
+/* Change the common palette and battlefield emphasis here. */
+:root {
+  --gold: #edc682;
+  --line: #926335;
+  --ink: #0c0908;
+  --thrall-saturation: 45%;
+  --thrall-brightness: 86%;
+}
+@media (prefers-reduced-motion: reduce) {
+  button { transition: none; }
+}

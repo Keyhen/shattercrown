@@ -1,4 +1,4 @@
-@font-face{font-family:Cinzel;src:url(assets/cinzel.ttf)}
+@font-face{font-family:Cinzel;src:url(../assets/cinzel.ttf)}
 :root{color-scheme:dark;--gold:#edc682;--line:#926335;--ink:#0c0908;--w:min(16vh,14vw,170px);--gap:calc(var(--w)*.21);--title:Cinzel,Georgia,serif}
 *{box-sizing:border-box}
 body{margin:0;background:#100c0a;color:#ffecd0;font:16px Georgia,serif;min-height:100svh;display:flex;flex-direction:column}

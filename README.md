@@ -1,13 +1,29 @@
 # Shattercrown
 
-To update an existing imported build, back it up, then copy index.html, app.js, engine.js, style.css, crown.css, tests.html and tests.js into its root. Keep its own art.js and assets directory. Start a new game to test the new Vanguard progression.
+Open **index.html** in a browser. No installer, npm, server or art builder is needed. On the Mac, run `open index.html` from this folder. Open the book to read the rules. Use the circular arrow to start fresh after editing the catalog. Saved games keep their dealt portraits.
 
-Open index.html to play, or place the extracted contents at the root of a GitHub Pages branch. No install, external requests, or build needed. Open tests.html for browser checks.
+## Where to edit
 
-Drag a weapon onto a target or click both in turn. Use the crossed swords to Cleave. The book opens the rules, the scroll shows the log, and the reset arrow offers a fresh game with a choice of weapon finishes and playtest rules. Browser storage, when available, keeps the environment, equipment, artwork assignments and progress for the run.
+| I want to… | Start here |
+| --- | --- |
+| Replace an illustration | Replace its file under assets/, keeping the path and name |
+| Add or remove a portrait or environment | config/artwork.js |
+| Rebalance damage, ranks or Blood Frenzy | config/rules.js |
+| Enable individual playtest rules | config/rules.js → experiments |
+| Change color or Thrall emphasis | styles/theme.css |
+| Shape a frame or position a Vanguard | styles/portraits.css |
+| Adjust spacing or mobile layouts | styles/layout.css and styles/portraits.css |
+| Change the roll animation or supply audio | config/presentation.js and ui/effects.js |
+| Change the printed rules | index.html → rules template |
+| Change combat, damage timing or recovery | engine/combat.js, phases.js or recovery.js |
+| Edit buttons, input or saved-game behavior | ui/dialogs.js and ui/interactions.js |
 
-engine.js handles combat and seeded sampling. art.js supplies the roster and scenes. The preview catalog uses legacy artwork; importing the art folder replaces the catalog and removes all legacy images from the resulting build. Tyrants are always Elf, Dwarf, Human, Android. Each slot has Jack, Queen, King and Ascended artwork in that order. Thralls are sampled without replacement within each value, not by race.
+## Test a change
 
-Only weapons committed to a surviving Vanguard stay behind in playtest mode. Its damage resets, and those weapons return during recovery after its death. A Vanguard can be targeted before wounding the Thralls. Fatal Strike targets one unguarded Tyrant after promotions. The Graveyard recycles if the Spawn runs out.
+Open **tests.html** for the offline rules suite. It reads no art catalog or image files. With Node installed, these independent commands run from this folder:
 
-Cinzel is distributed under assets/OFL.txt. Keep art backups private and publish only artwork you have permission to distribute.
+    node tests/run.cjs         # same game rules, no browser
+    node tests/interface.cjs   # reroll and decline actions
+    node tests/artwork.cjs     # optional, advisory inventory check
+
+See [Workshop](docs/workshop.md) for art, sound and playtest examples. Cinzel's license is in assets/OFL.txt.

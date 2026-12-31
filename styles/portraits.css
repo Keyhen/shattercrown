@@ -17,7 +17,7 @@ button.card{isolation:isolate;border:0;background:none;box-shadow:none;filter:dr
 .dwarf{--cut:polygon(17% 0,37% 1%,43% 6%,49% 2%,83% 0,100% 17%,98% 37%,93% 43%,99% 48%,100% 83%,83% 100%,17% 100%,0 83%,2% 67%,7% 61%,1% 59%,0 17%)}
 .dwarf .plate{clip-path:polygon(0 0,100% 0,100% 39%,86% 45%,100% 43%,100% 100%,0 100%,0 65%,15% 58%,0 61%)}
 .human .plate{clip-path:polygon(0 0,69% 0,62% 14%,70% 12%,58% 31%,74% 10%,66% 11%,74% 0,100% 0,100% 67%,83% 60%,90% 69%,76% 67%,93% 71%,89% 65%,100% 71%,100% 100%,0 100%,0 47%,14% 54%,8% 45%,24% 41%,5% 44%,9% 50%,0 43%)}
-#field .portrait:after{filter:saturate(.45) brightness(.86)}
+#field .portrait:after{filter:saturate(var(--thrall-saturation)) brightness(var(--thrall-brightness))}
 .portrait{inset:2px;background:#170f0a}
 .portrait:before{inset:2px}
 .portrait:after{inset:3px;background:linear-gradient(transparent 54%,#09040033 65%,#080503ed 98%),var(--art) center 21%/cover}
