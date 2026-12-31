@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shattercrown | The Corrupt Court</title>
+<link rel="icon" href="assets/gear/0-K.webp">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="crown.css">
+<header>
+ <h1>Shattercrown</h1>
+ <div id="battle"></div>
+ <nav>
+  <button data-menu="rules" aria-label="Rulebook" title="Rulebook"></button>
+  <button data-menu="log" aria-label="Battle log" title="Battle log"></button>
+  <button data-menu="reset" aria-label="New game" title="New game"></button>
+ </nav>
+</header>
+<main>
+ <h2>The Corrupt Court</h2>
+ <section id="court" aria-label="Tyrants"></section>
+ <h2>Thralls</h2>
+ <section id="field" aria-label="Thrall battlefield"></section>
+ <div id="status" role="status"></div>
+</main>
+<footer>
+ <div id="life"></div>
+ <section id="armory" aria-label="Armory"></section>
+ <div id="actions"></div>
+</footer>
+<dialog></dialog>
+<template id="rules">
+ <h2>Rulebook</h2>
+ <p>Slay the four Tyrants before your 12 HP run out. Four Thralls of each value (2 through 10) are drawn without replacement across races. These 36 supply two hidden Vanguards and a 34-card Spawn. Three Thralls enter play immediately.</p>
+ <h3>Attack</h3>
+ <p>Drag a die to an enemy or select a die, then a target. Each weapon rolls once per battle. A sword shows attack and a heart shows remaining HP. Damage adds up. Meet or beat the card’s HP to slay it. Wound or slay all three Thralls to attack unguarded Tyrants.</p>
+ <p><b>Cleave:</b> Aim at the crossed swords between two adjacent, unwounded alert Thralls. Meet their combined HP to slay both. Otherwise assign the roll to one. Only one attempt per battle.</p>
+ <p><b>Kingslayer:</b> This golden die instantly slays a Thrall or a revealed Vanguard. Against a Tyrant, only a 1 misses. It leaves play after use.</p>
+ <p><b>Blood Frenzy:</b> Before your first attack, pay 1 HP per living Tyrant, including guarded ones. Roll available weapons together, then assign their values in any order. Keep at least 1 HP.</p>
+ <h3>End battle</h3>
+ <p>Slain cards leave play. Wounded alert Thralls deal 1 damage and become enraged. Enraged Thralls require an exact total next battle. Overshoots add nothing. If still alive at the end of that battle, they deal 2 damage and die.</p>
+ <p>Wounded surviving Tyrants strike and promote. If no Tyrant took damage, the leftmost living one strikes instead. An Ascended hit kills outright.</p>
+ <p>Rank · HP / damage<br>Jack · 10 / 1 &nbsp; Queen · 8 / 2<br>King · 6 / 2 &nbsp; Ascended · 4 / 12</p>
+ <p>The two face-down Vanguards show only their race. After damage, reveal the Human’s Vanguard if both the Elf and Dwarf are dead. Reveal the Android’s Vanguard after the Human falls, even if you killed the Human and its Vanguard in the same battle. You can attack a revealed Vanguard next battle. Slay it to expose its Tyrant.</p>
+ <p>In classic play, Vanguards fight like Thralls. Survivors heal, weapons return and empty slots refill. An empty Spawn recycles the Graveyard.</p>
+ <h3>Playtest rules</h3>
+ <p>Toggle these in New game. Only weapons used against a surviving Vanguard stay embedded. It heals each battle without enraging or retaliating. Leave it alone and nothing happens. Recover the weapons in the recovery phase after it falls.</p>
+ <p><b>Violent Retrieval:</b> Once during recovery, reroll a weapon that just enraged a Thrall. Match its full HP exactly to slay it. Otherwise lose 1 more HP. Either way, retrieve the weapon.</p>
+ <h3>Fatal Strike</h3>
+ <p>On lethal damage, throw all available weapons and your d12 life die at one exposed Tyrant. Embedded weapons cannot join the strike. The champion dies either way. If the court falls too, decide for yourself what victory means.</p>
+</template>
+<script src="art.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</html>

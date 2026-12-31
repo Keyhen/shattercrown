@@ -1,0 +1,68 @@
+:root{--w:min(20vh,16vw,214px);--gap:calc(var(--w)*.17)}
+body:before{background:linear-gradient(#08060585,#12090544 45%,#090705c0),var(--scene) center/cover}
+.slot{aspect-ratio:.94;filter:drop-shadow(0 6px 7px #000c)}
+#court .slot{width:calc(var(--w)*1.11)}
+.elf{--metal:#d6e7d5;--cut:polygon(50% 0,73% 5%,88% 13%,96% 23%,100% 36%,100% 83%,94% 94%,80% 100%,20% 100%,6% 94%,0 83%,0 36%,4% 23%,12% 13%,27% 5%)}
+.dwarf{--metal:#edaa63;--cut:polygon(17% 0,83% 0,100% 17%,100% 83%,83% 100%,17% 100%,0 83%,0 17%)}
+.human{--metal:#ffd276;--cut:polygon(0 5%,21% 6%,50% 0,79% 6%,100% 5%,99% 62%,94% 76%,82% 87%,50% 100%,18% 87%,6% 76%,1% 62%)}
+.android{--metal:#83e9fd;--cut:polygon(21% 0,79% 0,100% 50%,79% 100%,21% 100%,0 50%)}
+.orc,.goblin{--metal:#b99574;--cut:polygon(2% 9%,24% 3%,21% 0,69% 4%,87% 0,100% 18%,96% 44%,100% 40%,96% 86%,83% 96%,63% 95%,58% 100%,8% 95%,0 61%,4% 62%)}
+button.card{isolation:isolate;border:0;background:none;box-shadow:none;filter:drop-shadow(0 1px 1px black)}
+.card:before{display:none}
+.plate{position:absolute;inset:0;pointer-events:none}
+.plate:before,.portrait,.portrait:before,.portrait:after{content:'';position:absolute;inset:0;clip-path:var(--cut);border:0;border-radius:0;pointer-events:none}
+.plate:before,.portrait:before{background:linear-gradient(135deg,var(--metal),#352115 19%,var(--metal) 38%,#674227 62%,var(--metal) 85%,#170d06)}
+.elf .plate:first-child{clip-path:polygon(0 11%,100% 32%,100% 100%,0 100%)}
+.elf .plate:nth-child(2){clip-path:polygon(0 9%,100% 30%,100% 0,0 0);transform:translate(4%,.8%)}
+.dwarf{--cut:polygon(17% 0,37% 1%,43% 6%,49% 2%,83% 0,100% 17%,98% 37%,93% 43%,99% 48%,100% 83%,83% 100%,17% 100%,0 83%,2% 67%,7% 61%,1% 59%,0 17%)}
+.dwarf .plate{clip-path:polygon(0 0,100% 0,100% 39%,86% 45%,100% 43%,100% 100%,0 100%,0 65%,15% 58%,0 61%)}
+.human .plate{clip-path:polygon(0 0,69% 0,62% 14%,70% 12%,58% 31%,74% 10%,66% 11%,74% 0,100% 0,100% 67%,83% 60%,90% 69%,76% 67%,93% 71%,89% 65%,100% 71%,100% 100%,0 100%,0 47%,14% 54%,8% 45%,24% 41%,5% 44%,9% 50%,0 43%)}
+#field .portrait:after{filter:saturate(.45) brightness(.86)}
+.portrait{inset:2px;background:#170f0a}
+.portrait:before{inset:2px}
+.portrait:after{inset:3px;background:linear-gradient(transparent 54%,#09040033 65%,#080503ed 98%),var(--art) center 21%/cover}
+.card.valid{filter:drop-shadow(0 0 6px #ffbb39);--metal:#fff39b}
+.card.angry{--metal:#ff3817;filter:drop-shadow(0 0 6px #ff3914)}
+.card i{top:11%;right:9%;width:19%}
+.caption{bottom:9%;font-size:max(12px,calc(var(--w)*.09))}
+.stats{gap:.26em;font-size:max(14px,calc(var(--w)*.12));margin:0 auto;text-shadow:0 1px 3px #000}
+.stats em{color:#c3a478;font-weight:400}
+.stats .sword{margin-left:0}
+.guard{inset:53% 54% -9% -10%;filter:drop-shadow(0 2px 5px black)}
+.protected>.card>.caption{left:47%;width:49%;bottom:17%}
+.protected>.card>.caption .stats{font-size:clamp(12px,1.18vw,18px);gap:.14em;background:#120d09e8;padding:3px 2px;border:1px solid #b9935f99;border-radius:4px}
+.guard .caption{font-size:0}.guard .stats{font-size:15px}
+.veiled .portrait:after{background:repeating-linear-gradient(45deg,#eab97314 0 1px,transparent 1px 5px),repeating-linear-gradient(-45deg,#eab97318 0 1px,transparent 1px 5px),radial-gradient(#584230,#1c1511 76%)}
+.seal{position:absolute;inset:25%;display:grid;place-items:center;border:3px double var(--metal);border-radius:50%;background:#1c140e;color:var(--metal);font:bold clamp(15px,2vw,30px) Georgia}
+#court{margin-bottom:calc(var(--w)*.09)}
+.dead:after{position:relative}
+#armory button b{color:#f2d6a8;font:15px Georgia}
+#armory span{font-size:12px}
+#armory>div{gap:.7vw}
+#armory button{width:7.2vw}
+#armory button:last-child{width:8.5vw}
+.gem{width:min(7.2vw,10vh,106px)}
+#armory button:disabled{cursor:default}
+#armory h2{margin-bottom:2px}
+.cleave{left:114%}
+@media(max-width:950px){#armory span{display:none}}
+@media(max-width:720px){
+ h1{font-size:16px}
+ #battle{left:54%}
+ :root{--w:min(20vw,15vh);--gap:1.6vw}
+ #armory button,#armory button:last-child{width:15vw}
+ .gem{width:min(14vw,70px)}
+ .cleave{left:calc(100% + 3.4vw)}
+ #field .slot{width:21.5vw}
+ #field{gap:7vw}
+ .card i{width:24%;right:4%;top:4%}
+ .portrait{inset:1px}.portrait:before{inset:1px}.portrait:after{inset:2px}
+ .caption{font-size:10px}.stats{gap:2px;font-size:13px}
+ #court .slot{width:22.8vw}
+ .guard{left:-5%;right:55%;top:58%}
+ .guard .stats{font-size:12px}
+ .protected>.card>.caption{width:53%;left:46%;bottom:12%}
+ .protected>.card>.caption .stats{gap:1px;padding:2px 0}
+ .protected .stats em{display:none}
+ #armory button b{font-size:12px}
+}
