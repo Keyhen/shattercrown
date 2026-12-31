@@ -18,7 +18,8 @@ For sound, add a file under assets/sounds and set attack, slain or endBattle to 
 
 1. Alert Thralls accumulate wounds. A surviving wounded Thrall deals its damage and becomes enraged.
 2. Before healing, Violent Recovery offers only the weapons that wounded that Thrall and can meet its remaining HP. One reroll total across all targets. A success meets or beats remaining HP. A failed attempt costs the champion 1 HP. Declining costs nothing.
-3. Once the battle resets, the enraged Thrall has full HP. A single roll must meet or beat that full amount. Low attacks spend weapons but do not add wounds or open the court. The Kingslayer still bypasses normal damage.
+3. An enraged Thrall requires a single lethal roll. Reject insufficient dice or known Blood Frenzy results before spending a weapon. A legal roll that misses spends the weapon without adding wounds. The Kingslayer still bypasses normal damage.
+4. Reveal the Human Vanguard on the Dwarf’s death and the Android Vanguard on the Human’s death. Resolve each reveal immediately, not at recovery. Slaying the guard exposes its Tyrant in the same battle.
 
 Example: two 1s from a d4 and d6 leave a 10 HP Thrall at 8. Neither weapon qualifies. Two 2s leave 6 HP, so only the d6 is offered. If declined, a single 10 or more is needed next battle.
 

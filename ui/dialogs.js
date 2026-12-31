@@ -8,14 +8,18 @@ function phaseDialog(){
  if (p === 'recover') {
    const choices = g.options.map((option, index) => {
      const enemy = g.field.find(x => x.id === option.id);
-     const label = 'Roll d'+option.d+' vs '+enemy.race+' · '+option.target+'+ needed';
+     const label = 'Roll d'+option.d+' vs '+enemy.race+' ('+enemy.n+' max HP) · '+option.target+'+ needed';
      return action('r'+index, label);
    });
    return modal('Violent Recovery',
      '<p>Choose one reroll before the Thralls heal. Meet or beat the remaining HP. A miss costs '+
      rules.recoveryPenalty+' HP.</p>'+choices.join('')+action('skip','Recover normally'), true);
  }
- if(p==='dying')return modal('Fatal Strike','<p>Your wounds are mortal. Throw your available weapons and HP die at one exposed Tyrant as a final act of defiance.</p>'+living(g).filter(x=>!guarded(g,x.i)).map(x=>action(x.id,'Strike '+nameOf(x))).join('')+action('fall','Accept defeat'),true);
+ if(p==='dying'){
+   const targets=living(g).filter(x=>!guarded(g,x.i));
+   if(!targets.length)return modal('The champion falls','<p>No Tyrant is exposed. The Vanguards protect the surviving court.</p>'+action('fall','Accept defeat'),true);
+   return modal('Fatal Strike','<p>Your wounds are mortal. Throw your available weapons and HP die at one exposed Tyrant as a final act of defiance.</p>'+targets.map(x=>action(x.id,'Strike '+nameOf(x))).join('')+action('fall','Accept defeat'),true);
+ }
  modal({victory:'The court has fallen',defeat:'The champion falls',fallen:'The court endures',sacrifice:'No one remains'}[p],'<p>'+({victory:'All four Tyrants are slain. You survived with '+g.hp+' HP.',defeat:'The corruption survives another day.',fallen:'The champion dies. '+g.history[0][1],sacrifice:g.history[0][1]+' The last Tyrant and the champion fall together. Was it victory?'}[p])+'</p>'+action('again','Play again')+action('reset','New game options')+logHTML(),true);
 }
 function logHTML(){return '<ol>'+g.history.map(([t,s])=>'<li><b>'+t+'</b> '+s+'</li>').join('')+'</ol>'}

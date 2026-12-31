@@ -4,6 +4,7 @@ try {
   const saved = localStorage.getItem(key) || localStorage.getItem('shattercrown-v2-'+art.backgrounds.length);
   if (saved) {
     g = JSON.parse(saved);
+    revealVanguards(g);
     if (g.phase === 'recover') {
       g.options = recoveryOptions(g);
       if (!g.options.length) nextBattle(g);
@@ -16,6 +17,8 @@ function target(id){
  const x=all(g).find(t=>t.id===id);
  if(!g.pending){
   if(x?.dead)return paint('Already slain.');
+  if(x && selected && !canSlayEnraged(g,x,selected))
+    return paint('This weapon cannot reach '+hp(x)+' HP. Choose another weapon or target.');
   if(x&&!ready(g,x)){
    if(id[0]==='v')return paint(vanguardHint(Number(id[1])));
    return paint(guarded(g,x.i)?g.guards[x.i-2].show?'Slay the Vanguard first.':vanguardHint(x.i):'Damage all three Thralls this battle to reach the court.');

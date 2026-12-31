@@ -14,15 +14,28 @@ test('Alert Thralls take cumulative damage', g => {
   strike(g,6,5);
   expect(g.field[0].dead);
 });
-test('Enraged Thralls resist separate small attacks without opening the court', g => {
+test('Impossible attacks preserve weapons and the random sequence', g => {
   const enemy = g.field[0];
   enemy.angry = true;
-  wound(g,8,4,4);
-  strike(g,6,5);
-  equal(enemy.hits,0);
-  expect(!enemy.dead && !free(g,4) && !free(g,6));
+  enemy.n = 8;
+  const seed = g.seed;
+  attack(g,6,'f0');
+  equal(g.seed,seed);
+  expect(free(g,6) && !ready(g,enemy,6) && ready(g,enemy,8));
+  strike(g,10,7);
+  expect(free(g,10) && ready(g,enemy,'K'));
+  attack(g,'K','f0');
+  expect(enemy.dead);
+});
+test('A legal attack that rolls low is spent without wounding or opening the court',g=>{
+  const enemy=g.field[0];
+  enemy.angry=true;
+  enemy.n=8;
   g.field[1].dead=g.field[2].dead=true;
-  expect(!gate(g));
+  g.seed=1;
+  attack(g,8,'f0');
+  expect(!free(g,8) && !enemy.dead && !gate(g));
+  equal(enemy.hits,0);
 });
 for(const result of [8,9]) test('Enraged 8 HP Thrall dies to a single '+result, g=>{
   g.field[0].angry=true;

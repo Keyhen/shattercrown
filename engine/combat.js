@@ -9,6 +9,7 @@ function hit(g, x, d, r) {
     x.dead ? 'slain' : r ? (hp(x)-x.hits)+' HP left' : 'missed';
   note(g, (d === 'K' ? 'Kingslayer' : 'd'+d)+' rolled '+g.used[d]+
     ' against '+nameOf(x)+': '+outcome+'.');
+  if (x.dead && x.id[0] === 't') revealVanguards(g);
   if (!living(g).length) g.phase = 'victory';
 }
 function attack(g,d,id){
@@ -20,7 +21,7 @@ function attack(g,d,id){
     return;
   }
   const i=Number(id[1]),cleave=id[0]==='c';
-  if(!free(g,d)||(cleave?d==='K'||!pair(g,i):!x||!ready(g,x)))return;
+  if(!free(g,d)||(cleave?d==='K'||!pair(g,i):!x||!ready(g,x,d)))return;
   let r=g.used[d]=g.frenzy[d]||roll(g,d==='K'?10:d);
   if(d==='K'){
     g.king=false;

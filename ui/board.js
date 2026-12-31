@@ -18,7 +18,7 @@ function surface(x){
  return layer+(x.race==='elf'?layer:'');
 }
 function vanguardHint(i){
- return i===2?'Both the Elf and the Dwarf must fall. Reveal after damage.':'Slay the Human. Reveal after damage.';
+ return i===2?'Slay the Dwarf to reveal this Vanguard immediately.':'Slay the Human to reveal this Vanguard immediately.';
 }
 function guardView(v,i){
  if(!v||v.dead)return '';
@@ -26,7 +26,7 @@ function guardView(v,i){
  return '<div class="guard">'+(v.show?card(v):back)+'</div>';
 }
 function card(x){
- const t=!x.n,v=x.id[0]==='v',valid=g.pending?g.pending.ids.includes(x.id):ready(g,x);
+ const t=!x.n,v=x.id[0]==='v',valid=g.pending?g.pending.ids.includes(x.id):ready(g,x,selected);
  const src=t?art.court[x.i]?.[x.rank]:x.src;
  return `<button data-target="${x.id}" aria-label="${nameOf(x)} ${x.dead?'slain':hp(x)-x.hits+' HP'}" class="card ${x.race} ${x.dead?'dead':''} ${x.angry?'angry':''} ${valid&&(selected||g.pending)?'valid':''}" style="--art:${artURL(src)}">
  ${surface(x)}

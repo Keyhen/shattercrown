@@ -2,13 +2,12 @@ function hurt(g,x,n){
   g.hp=Math.max(0,g.hp-n);note(g,nameOf(x)+' dealt '+n+' damage.');
 }
 function revealVanguards(g){
-  g.reveals=[];
   for(const [i,v] of g.guards.entries()){
-    const eligible=i===0?g.court[0].dead&&g.court[1].dead:g.court[2].dead;
+    const eligible=g.court[i+1].dead;
     if(!eligible||v.dead||v.show)continue;
     v.show=true;
     const message=(i?'Android':'Human')+' Vanguard revealed: '+v.race+', '+v.n+' HP.';
-    g.reveals.push(message);note(g,message);
+    note(g,message);
   }
 }
 function endBattle(g){
@@ -31,7 +30,6 @@ function endBattle(g){
     hurt(g,x,power[x.rank]);x.rank=Math.min(ranks.length-1,x.rank+1);
     note(g,'Tyrant '+(x.i+1)+' is now '+nameOf(x)+'.');
   }
-  revealVanguards(g);
   g.options = recoveryOptions(g);
   g.loss=before-g.hp;
   if(!g.hp)g.phase='dying';
@@ -39,5 +37,5 @@ function endBattle(g){
   else nextBattle(g);
 }
 function nextBattle(g){
-  spawn(g);note(g,'Last battle: '+g.loss+' HP lost. '+(g.reveals?.join(' ')||'Available weapons recovered.'));
+  spawn(g);note(g,'Last battle: '+g.loss+' HP lost. Available weapons recovered.');
 }

@@ -25,10 +25,20 @@ vm.runInContext(`
     attack(g,6,'f0');
     endBattle(g);
     phaseDialog();
+    assert.ok(dialog.includes('10 max HP') && dialog.includes('6+'));
     assert.ok(dialog.includes('data-menu="'+command+'"'));
     menu(command);
     assert.equal(g.turn,2);
     assert.equal(g.phase,'attack');
   }
+  g = createGame(true,1);
+  g.phase='dying';
+  g.court[0].dead=g.court[1].dead=true;
+  phaseDialog();
+  assert.ok(!dialog.includes('Throw your') && !dialog.includes('data-menu="t'));
+  assert.ok(dialog.includes('data-menu="fall"'));
+  g.guards[0].dead=true;
+  phaseDialog();
+  assert.ok(dialog.includes('data-menu="t2"'));
 `,context);
-console.log('Both recovery dialog actions advance play.');
+console.log('Recovery labels, both actions and Fatal Strike availability passed.');

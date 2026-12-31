@@ -9,24 +9,32 @@ test('Unchallenged Tyrant attacks and promotes',g=>{
   equal(g.court[0].rank,1);
   equal(g.hp,rules.startingHP-power[0]);
 });
-for(const first of [0,1]) test('First Vanguard waits for both kills, first seat '+first,g=>{
-  g.court[first].dead=true;
-  endBattle(g);
-  attack(g,'K','v2');
-  expect(!g.guards[0].show && g.king);
-  g.court[1-first].dead=true;
-  endBattle(g);
-  expect(ready(g,g.guards[0]));
-});
-for(const mode of [true,false]) test('Vanguard plus Human kill reveals final guard, playtest='+mode,g=>{
-  g.wip=mode;
-  g.court[0].dead=g.court[1].dead=true;
-  endBattle(g);
+test('The Dwarf alone triggers the Human Vanguard, not the Elf',g=>{
   g.field.forEach(x=>x.dead=true);
-  attack(g,'K','v2');strike(g,20,20,'t2');
-  expect(g.court[2].dead && !g.guards[1].show);
+  strike(g,10,10,'t1');
+  expect(!g.court[0].dead && ready(g,g.guards[0]));
+});
+for(const mode of [true,false]) test('Both Vanguards can fall in one battle, playtest='+mode,g=>{
+  g.wip=mode;
+  g.court[0].dead=true;
+  g.field.forEach(x=>x.n=2);
+  g.guards[0].n=7;
+  strike(g,4,2,'f0');
+  strike(g,6,4,'c1');
+  expect(!g.guards[0].show);
+  strike(g,10,10,'t1');
+  expect(ready(g,g.guards[0]) && !ready(g,g.court[2]));
+  strike(g,8,7,'v2');
+  expect(ready(g,g.court[2]));
+  strike(g,20,20,'t2');
+  expect(ready(g,g.guards[1]) && !ready(g,g.court[3]));
+  attack(g,'K','v3');
+  expect(ready(g,g.court[3]) && !g.king);
+  equal(g.turn,1);
   endBattle(g);
-  expect(ready(g,g.guards[1]));
+  equal(g.turn,2);
+  equal(g.field.length,3);
+  expect(g.field.every(x=>!x.dead&&!x.hits) && !guarded(g,3) && !ready(g,g.court[3]));
 });
 test('Untouched guard takes nothing, wounded guard holds only committed weapons',g=>{
   const v=g.guards[0];

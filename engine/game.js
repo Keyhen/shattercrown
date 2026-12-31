@@ -61,6 +61,8 @@ const all=g=>[...g.field,...g.court,...g.guards],
   free=(g,d)=>d==='K'?g.king:weapons.includes(d)&&!g.used[d]&&!g.guards.some(v=>v.trap.includes(d)),
   gate=g=>g.field.every(x=>x.hits||x.dead),
   guarded=(g,i)=>i>=2&&!g.guards[i-2].dead,
-  ready=(g,x)=>!x.dead&&(x.id[0]==='f'||(x.id[0]==='v'?x.show:gate(g)&&!guarded(g,x.i))),
+  canSlayEnraged=(g,x,d)=>!x.angry||d==='K'||(g.frenzy[d]??d)>=hp(x),
+  ready=(g,x,d=null)=>!x.dead&&(!d||canSlayEnraged(g,x,d))&&
+    (x.id[0]==='f'||(x.id[0]==='v'?x.show:gate(g)&&!guarded(g,x.i))),
   canRage=g=>g.phase==='attack'&&!g.pending&&!Object.keys(g.used).length&&!Object.keys(g.frenzy).length&&g.hp>frenzyCost(g),
   pair=(g,i)=>!g.cleaved&&[g.field[i],g.field[i+1]].every(x=>x&&!x.hits&&!x.dead&&!x.angry);
