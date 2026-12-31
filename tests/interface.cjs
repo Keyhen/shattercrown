@@ -11,7 +11,8 @@ const context = vm.createContext({
 });
 const page = fs.readFileSync(path.join(root,'index.html'),'utf8');
 for(const [,file] of page.matchAll(/<script src="([^"]+)"/g)){
-  if(!file.startsWith('engine/') && !['config/rules.js','ui/dialogs.js'].includes(file)) continue;
+  if(!file.startsWith('engine/') && !file.startsWith('locales/') &&
+     !['config/rules.js','ui/language.js','ui/messages.js','ui/dialogs.js'].includes(file)) continue;
   vm.runInContext(fs.readFileSync(path.join(root,file),'utf8'),context,{filename:file});
 }
 vm.runInContext(`
@@ -25,7 +26,7 @@ vm.runInContext(`
     attack(g,6,'f0');
     endBattle(g);
     phaseDialog();
-    assert.ok(dialog.includes('10 max HP') && dialog.includes('6+'));
+    assert.ok(dialog.includes(htmlText('recovery.option',{race:raceName(g.field[0].race),die:6,max:10,target:6})));
     assert.ok(dialog.includes('data-menu="'+command+'"'));
     menu(command);
     assert.equal(g.turn,2);
@@ -35,7 +36,7 @@ vm.runInContext(`
   g.phase='dying';
   g.court[0].dead=g.court[1].dead=true;
   phaseDialog();
-  assert.ok(!dialog.includes('Throw your') && !dialog.includes('data-menu="t'));
+  assert.ok(dialog.includes(htmlText('fatal.blocked')) && !dialog.includes('data-menu="t'));
   assert.ok(dialog.includes('data-menu="fall"'));
   g.guards[0].dead=true;
   phaseDialog();

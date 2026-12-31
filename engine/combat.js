@@ -5,10 +5,8 @@ function hit(g, x, d, r) {
   else x.hits += r;
   x.dice.push(d);
   x.dead = x.hits >= hp(x);
-  const outcome = resisted ? 'no damage, needs '+hp(x)+' in one hit' :
-    x.dead ? 'slain' : r ? (hp(x)-x.hits)+' HP left' : 'missed';
-  note(g, (d === 'K' ? 'Kingslayer' : 'd'+d)+' rolled '+g.used[d]+
-    ' against '+nameOf(x)+': '+outcome+'.');
+  const outcome = resisted ? 'resist' : x.dead ? 'kill' : r ? 'wound' : 'miss';
+  note(g,outcome,{weapon:d,roll:g.used[d],enemy:identity(x),max:hp(x),left:hp(x)-x.hits});
   if (x.dead && x.id[0] === 't') revealVanguards(g);
   if (!living(g).length) g.phase = 'victory';
 }
@@ -32,9 +30,9 @@ function attack(g,d,id){
   const a=g.field[i],b=g.field[i+1];
   if(r>=a.n+b.n){
     a.dead=b.dead=true;a.hits=a.n;b.hits=b.n;
-    note(g,'d'+d+' rolled '+r+' and cleaved '+nameOf(a)+' and '+nameOf(b)+'.');
+    note(g,'cleave',{die:d,roll:r,first:identity(a),second:identity(b)});
   }else{
     g.pending={ids:[a.id,b.id],d,r};
-    note(g,'Cleave rolled '+r+'. Choose one of the two thralls.');
+    note(g,'choose',{roll:r});
   }
 }

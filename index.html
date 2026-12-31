@@ -2,54 +2,37 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Shattercrown | The Corrupt Court</title>
+<title></title>
 <link rel="icon" href="assets/gear/0-K.webp">
 <link rel="stylesheet" href="styles/layout.css">
 <link rel="stylesheet" href="styles/portraits.css">
 <link rel="stylesheet" href="styles/theme.css">
 <header>
- <h1>Shattercrown</h1>
+ <h1 data-copy="noun.title"></h1>
  <div id="battle"></div>
  <nav>
-  <button data-menu="rules" aria-label="Rulebook" title="Rulebook"></button>
-  <button data-menu="log" aria-label="Battle log" title="Battle log"></button>
-  <button data-menu="reset" aria-label="New game" title="New game"></button>
+  <button data-menu="rules"></button>
+  <button data-menu="log"></button>
+  <button data-menu="reset"></button>
  </nav>
 </header>
 <main>
- <h2>The Corrupt Court</h2>
- <section id="court" aria-label="Tyrants"></section>
- <h2>Thralls</h2>
- <section id="field" aria-label="Thrall battlefield"></section>
+ <h2 data-copy="noun.court"></h2>
+ <section id="court" data-label="noun.tyrants"></section>
+ <h2 data-copy="noun.thralls"></h2>
+ <section id="field" data-label="board.field"></section>
  <div id="status" role="status"></div>
 </main>
 <footer>
  <div id="life"></div>
- <section id="armory" aria-label="Armory"></section>
+ <section id="armory" data-label="noun.armory"></section>
  <div id="actions"></div>
 </footer>
 <dialog></dialog>
-<template id="rules">
- <h2>Rulebook</h2>
- <p>Slay the four Tyrants before your 12 HP run out. Four Thralls of each value (2 through 10) are drawn without replacement across races. These 36 supply two hidden Vanguards and a 34-card Spawn. Three Thralls enter play immediately.</p>
- <h3>Attack</h3>
- <p>Drag a die to an enemy or select a die, then a target. Each weapon rolls once per battle. A sword shows attack and a heart shows remaining HP. Damage adds up. Meet or beat the card’s HP to slay it. Wound or slay all three Thralls to attack unguarded Tyrants.</p>
- <p><b>Cleave:</b> Aim at the crossed swords between two adjacent, unwounded alert Thralls. Meet their combined HP to slay both. Otherwise assign the roll to one. Only one attempt per battle.</p>
- <p><b>Kingslayer:</b> This golden die instantly slays a Thrall or a revealed Vanguard. Against a Tyrant, only a 1 misses. It leaves play after use.</p>
- <p><b>Blood Frenzy:</b> Before your first attack, pay 1 HP per living Tyrant, including guarded ones. Roll available weapons together, then assign their values in any order. Keep at least 1 HP.</p>
- <h3>End battle</h3>
- <p>Wounded alert Thralls deal 1 damage and become enraged. After recovery, they start at full HP. A weapon must be able to reach that HP in one roll to target them. A known Blood Frenzy roll must already meet the threshold. A legal attack that rolls too low spends the weapon but deals no damage. A surviving enraged Thrall deals 2 damage and dies.</p>
- <p>Wounded surviving Tyrants strike and promote. If no Tyrant took damage, the leftmost living one strikes instead. An Ascended hit kills outright.</p>
- <p>Rank · HP / damage<br>Jack · 10 / 1 &nbsp; Queen · 8 / 2<br>King · 6 / 2 &nbsp; Ascended · 4 / 12</p>
- <p>The two face-down Vanguards show only their race. Slaying the Dwarf immediately reveals the Human’s Vanguard. Slaying the Human immediately reveals the Android’s Vanguard. You may attack each revealed Vanguard and, once it falls, its Tyrant in the same battle.</p>
- <p>In classic play, Vanguards fight like Thralls. Survivors heal, weapons return and empty slots refill. An empty Spawn recycles the Graveyard.</p>
- <h3>Playtest rules</h3>
- <p>Toggle these in New game. Only weapons used against a surviving Vanguard stay embedded. It heals each battle without enraging or retaliating. Leave it alone and nothing happens. Recover the weapons in the recovery phase after it falls.</p>
- <p><b>Violent Recovery:</b> Once per battle, before healing, reroll one weapon that wounded a newly enraged Thrall. Meet or beat its remaining HP to slay it. A miss costs you 1 more HP. Either way, retrieve the weapon. Only weapons capable of reaching the target are offered.</p>
- <p>Example: a 10 HP Thrall takes 1 from a d4 and 1 from a d6. Neither die can reach the remaining 8 HP, so you recover normally without a prompt.</p>
- <h3>Fatal Strike</h3>
- <p>On lethal damage, if a Tyrant is exposed, throw all available weapons and your d12 life die at one exposed Tyrant. Embedded weapons cannot join the strike. If all surviving Tyrants are guarded, you lose without a strike. The champion dies either way. If the court falls too, decide for yourself what victory means.</p>
-</template>
+<script src="ui/language.js"></script>
+<script src="locales/en.js"></script>
+<script src="locales/es.js"></script>
+<script src="ui/messages.js"></script>
 <script src="config/rules.js"></script>
 <script src="config/artwork.js"></script>
 <script src="config/presentation.js"></script>

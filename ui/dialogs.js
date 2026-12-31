@@ -1,35 +1,55 @@
 function modal(title,body,force=false){
- popup.innerHTML=(force?'':'<button class="close" data-menu="close" aria-label="Close">×</button>')+(title?'<h2>'+title+'</h2>':'')+body;
+ const close=force?'':'<button class="close" data-menu="close" aria-label="'+htmlText('verb.close')+'">×</button>';
+ popup.innerHTML=close+'<h2>'+htmlText(title)+'</h2>'+body;
  if(!popup.open)popup.showModal();
 }
-function action(id,label){return '<button class="choice" data-menu="'+id+'">'+label+'</button>'}
+function action(id,key,args){
+ return '<button class="choice" data-menu="'+id+'">'+htmlText(key,args)+'</button>';
+}
+function paragraph(key,args){return '<p>'+htmlText(key,args)+'</p>'}
 function phaseDialog(){
  const p=g.phase;
- if (p === 'recover') {
-   const choices = g.options.map((option, index) => {
-     const enemy = g.field.find(x => x.id === option.id);
-     const label = 'Roll d'+option.d+' vs '+enemy.race+' ('+enemy.n+' max HP) · '+option.target+'+ needed';
-     return action('r'+index, label);
+ if(p==='recover'){
+   const choices=g.options.map((option,index)=>{
+     const enemy=g.field.find(x=>x.id===option.id);
+     return action('r'+index,'recovery.option',{
+       die:option.d,race:raceName(enemy.race),max:enemy.n,target:option.target
+     });
    });
-   return modal('Violent Recovery',
-     '<p>Choose one reroll before the Thralls heal. Meet or beat the remaining HP. A miss costs '+
-     rules.recoveryPenalty+' HP.</p>'+choices.join('')+action('skip','Recover normally'), true);
+   return modal('noun.violent',paragraph('recovery.help',{cost:rules.recoveryPenalty})+
+     choices.join('')+action('skip','recovery.skip'),true);
  }
  if(p==='dying'){
    const targets=living(g).filter(x=>!guarded(g,x.i));
-   if(!targets.length)return modal('The champion falls','<p>No Tyrant is exposed. The Vanguards protect the surviving court.</p>'+action('fall','Accept defeat'),true);
-   return modal('Fatal Strike','<p>Your wounds are mortal. Throw your available weapons and HP die at one exposed Tyrant as a final act of defiance.</p>'+targets.map(x=>action(x.id,'Strike '+nameOf(x))).join('')+action('fall','Accept defeat'),true);
+   const accept=action('fall','fatal.accept');
+   if(!targets.length)return modal('title.defeat',paragraph('fatal.blocked')+accept,true);
+   const strikes=targets.map(x=>action(x.id,'fatal.strike',{enemy:cardName(identity(x))}));
+   return modal('noun.fatal',paragraph('fatal.help')+strikes.join('')+accept,true);
  }
- modal({victory:'The court has fallen',defeat:'The champion falls',fallen:'The court endures',sacrifice:'No one remains'}[p],'<p>'+({victory:'All four Tyrants are slain. You survived with '+g.hp+' HP.',defeat:'The corruption survives another day.',fallen:'The champion dies. '+g.history[0][1],sacrifice:g.history[0][1]+' The last Tyrant and the champion fall together. Was it victory?'}[p])+'</p>'+action('again','Play again')+action('reset','New game options')+logHTML(),true);
+ const ending=paragraph('end.'+p,{hp:g.hp,result:logMessage(g.history[0][1])});
+ modal('title.'+p,ending+action('again','end.again')+action('reset','end.options')+logHTML(),true);
 }
-function logHTML(){return '<ol>'+g.history.map(([t,s])=>'<li><b>'+t+'</b> '+s+'</li>').join('')+'</ol>'}
+function logHTML(){
+ return '<ol>'+g.history.map(([turn,event])=>
+   '<li><b>'+turn+'</b> '+escapeText(logMessage(event))+'</li>').join('')+'</ol>';
+}
 function menu(k){
- if(k==='rules')return modal('',$('#rules').innerHTML);
- if(k==='log')return modal('Battle log',logHTML());
- if(k==='deck')return modal('Spawn','<p>'+g.deck.length+' cards remain. Empty Thrall slots refill automatically at the start of battle.</p>');
- if(k==='grave')return modal('Graveyard','<p>'+(g.grave.map(x=>x.race+' '+x.n).join(' · ')||'No cards discarded yet.')+'</p>');
- if(k==='reset')return modal('New game','<p>Replace this run with a freshly shuffled deck.</p><label><input type="checkbox" id="wip" '+(g.wip?'checked':'')+'> Playtest rules: Embedded weapons and Violent Recovery</label><p><label><input type="checkbox" id="steel" '+(g.gear?'checked':'')+'> Silver and blue weapon set</label></p>'+action('new','Start new game')+action('close','Cancel'));
- if(k==='rage')return modal('Blood Frenzy','<p>Spend '+frenzyCost(g)+' HP to roll every available weapon now. Choose where to use each result. Guarded Tyrants count toward the cost.</p>'+action('pay','Spend '+frenzyCost(g)+' HP')+action('close','Cancel'));
+ if(k==='rules')return modal('nav.rules',rulebook());
+ if(k==='log')return modal('nav.log',logHTML());
+ if(k==='deck')return modal('noun.spawn','<p>'+escapeText(counted('deck',g.deck.length))+'</p>');
+ if(k==='grave'){
+   const cards=g.grave.map(x=>htmlText('card.grave',{race:raceName(x.race),max:x.n}));
+   return modal('noun.grave','<p>'+(cards.join(' · ')||htmlText('grave.empty'))+'</p>');
+ }
+ if(k==='reset')return modal('nav.reset',paragraph('new.help')+
+   '<label><input type="checkbox" id="wip" '+(g.wip?'checked':'')+'> '+htmlText('new.playtest')+'</label>'+
+   '<p><label><input type="checkbox" id="steel" '+(g.gear?'checked':'')+'> '+htmlText('new.gear')+'</label></p>'+
+   action('new','new.start')+action('close','verb.cancel'));
+ if(k==='rage'){
+   const cost=frenzyCost(g);
+   return modal('noun.frenzy',paragraph('rage.help',{cost})+
+     action('pay','rage.pay',{cost})+action('close','verb.cancel'));
+ }
  popup.close();
  if(k==='close'){if(g.phase!=='attack')phaseDialog();return}
  if(k==='new'||k==='again'){

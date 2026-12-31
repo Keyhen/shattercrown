@@ -1,13 +1,12 @@
 function hurt(g,x,n){
-  g.hp=Math.max(0,g.hp-n);note(g,nameOf(x)+' dealt '+n+' damage.');
+  g.hp=Math.max(0,g.hp-n);note(g,'hurt',{enemy:identity(x),damage:n});
 }
 function revealVanguards(g){
   for(const [i,v] of g.guards.entries()){
     const eligible=g.court[i+1].dead;
     if(!eligible||v.dead||v.show)continue;
     v.show=true;
-    const message=(i?'Android':'Human')+' Vanguard revealed: '+v.race+', '+v.n+' HP.';
-    note(g,message);
+    note(g,i?'android':'human',{race:v.race,max:v.n});
   }
 }
 function endBattle(g){
@@ -17,7 +16,7 @@ function endBattle(g){
   for(const x of [...g.field,...g.guards.filter(v=>v.show&&!v.buried)]){
     if(!x.dead){
       if(x.trap && g.wip && rules.experiments.embeddedWeapons){
-        if(x.hits){x.trap.push(...x.dice);note(g,x.dice.map(d=>'d'+d).join(', ')+' embedded in '+nameOf(x)+'.')}
+        if(x.hits){x.trap.push(...x.dice);note(g,'embed',{dice:[...x.dice],enemy:identity(x)})}
       }else if(x.angry){hurt(g,x,rules.enragedDamage);x.dead=true}
       else if(x.hits){
         hurt(g,x,rules.alertDamage);x.angry=true;
@@ -28,7 +27,7 @@ function endBattle(g){
   const attackers=g.court.some(x=>x.hits)?living(g).filter(x=>x.hits):living(g).slice(0,1);
   for(const x of attackers){
     hurt(g,x,power[x.rank]);x.rank=Math.min(ranks.length-1,x.rank+1);
-    note(g,'Tyrant '+(x.i+1)+' is now '+nameOf(x)+'.');
+    note(g,'promote',{seat:x.i+1,enemy:identity(x)});
   }
   g.options = recoveryOptions(g);
   g.loss=before-g.hp;
@@ -37,5 +36,5 @@ function endBattle(g){
   else nextBattle(g);
 }
 function nextBattle(g){
-  spawn(g);note(g,'Last battle: '+g.loss+' HP lost. Available weapons recovered.');
+  spawn(g);note(g,'next',{loss:g.loss});
 }

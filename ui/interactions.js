@@ -13,17 +13,27 @@ try {
     }
   }
 } catch { g = newRun(); }
+try { setLanguage(localStorage.getItem(languageKey)); } catch {}
+translateBoard();
+document.addEventListener('change',e=>{
+ if(e.target.id!=='language')return;
+ setLanguage(e.target.value,true);
+ translateBoard();
+ paint();
+ menu('rules');
+ $('#language').focus();
+});
 function target(id){
  const x=all(g).find(t=>t.id===id);
  if(!g.pending){
-  if(x?.dead)return paint('Already slain.');
+  if(x?.dead)return paint(tr('hint.dead'));
   if(x && selected && !canSlayEnraged(g,x,selected))
-    return paint('This weapon cannot reach '+hp(x)+' HP. Choose another weapon or target.');
+    return paint(tr('hint.weak',{hp:hp(x)}));
   if(x&&!ready(g,x)){
    if(id[0]==='v')return paint(vanguardHint(Number(id[1])));
-   return paint(guarded(g,x.i)?g.guards[x.i-2].show?'Slay the Vanguard first.':vanguardHint(x.i):'Damage all three Thralls this battle to reach the court.');
+   return paint(guarded(g,x.i)?g.guards[x.i-2].show?tr('hint.guard'):vanguardHint(x.i):tr('hint.gate'));
   }
-  if(!selected)return paint(id[0]==='c'?'Cleave: select a weapon, then these swords to attack both Thralls.':'Select a weapon from the Armory first.');
+  if(!selected)return paint(id[0]==='c'?tr('hint.cleave'):tr('hint.armory'));
  }
  const old=g.used[selected],d=selected;
  attack(g,selected,id);selected=null;paint();

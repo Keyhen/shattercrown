@@ -2,7 +2,7 @@ function rage(g){
   if(!canRage(g))return;
   g.hp-=frenzyCost(g);
   for(const d of weapons)if(free(g,d))g.frenzy[d]=roll(g,d);
-  note(g,'Blood Frenzy cost '+frenzyCost(g)+' HP. Assign your rolls.');
+  note(g,'rage',{cost:frenzyCost(g)});
 }
 function fatal(g,id){
   if(g.phase!=='dying')return;
@@ -11,6 +11,6 @@ function fatal(g,id){
   const dice=[...weapons.filter(d=>!g.guards.some(v=>v.trap.includes(d))),12];
   const rolls=dice.map(d=>roll(g,d)),sum=rolls.reduce((a,b)=>a+b,0);
   if(sum>=hp(x))x.dead=true;
-  note(g,'Fatal Strike against '+nameOf(x)+': '+rolls.join(' + ')+' = '+sum+'. '+(x.dead?'Slain.':'Survived.'));
+  note(g,x.dead?'fatalKill':'fatalMiss',{enemy:identity(x),rolls,sum});
   g.phase=living(g).length?'fallen':'sacrifice';
 }

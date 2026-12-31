@@ -29,9 +29,9 @@ function recover(g, index, roller = roll) {
       g.hp -= cost;
       g.loss += cost;
     }
-    note(g, 'Violent Recovery: d' + option.d + ' rolled ' + result +
-      ' against ' + option.target + ' HP. ' +
-      (thrall.dead ? 'Thrall slain.' : 'Lost ' + rules.recoveryPenalty + ' HP.'));
+    note(g,thrall.dead?'recovered':'failed',{
+      die:option.d,roll:result,target:option.target,cost:rules.recoveryPenalty
+    });
   }
   g.options = [];
   if (!g.hp) g.phase = 'dying';

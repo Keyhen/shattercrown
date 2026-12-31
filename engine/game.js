@@ -34,12 +34,16 @@ function shuffle(g){
     [g.deck[i],g.deck[j]]=[g.deck[j],g.deck[i]];
   }
 }
-function note(g,s){
-  g.history.unshift([g.turn,s]);g.history.length=Math.min(160,g.history.length);
+// Store facts, not translated prose. Snapshot ranks before promotion.
+function identity(x){
+  return {kind:x.id[0],race:x.race,max:x.n,rank:x.rank};
+}
+function note(g,event,data={}){
+  g.history.unshift([g.turn,{event,data}]);g.history.length=Math.min(160,g.history.length);
 }
 function draw(g){
   if(!g.deck.length){
-    g.deck=g.grave.splice(0);shuffle(g);note(g,'Graveyard reshuffled into the Spawn.');
+    g.deck=g.grave.splice(0);shuffle(g);note(g,'shuffle');
   }
   return g.deck.pop();
 }
@@ -52,12 +56,11 @@ function spawn(g){
   }
   g.field.forEach((x,i)=>x.id='f'+i);
   for(const x of all(g)){x.hits=0;x.dice=[]}
-  note(g,'Thralls fill the battlefield.');
+  note(g,'spawn');
 }
 const all=g=>[...g.field,...g.court,...g.guards],
   living=g=>g.court.filter(x=>!x.dead),
   hp=x=>x.n||health[x.rank],
-  nameOf=x=>x.id[0]==='t'?x.race+' '+ranks[x.rank]:(x.id[0]==='v'?'Vanguard ':'')+x.race+' ('+x.n+')',
   free=(g,d)=>d==='K'?g.king:weapons.includes(d)&&!g.used[d]&&!g.guards.some(v=>v.trap.includes(d)),
   gate=g=>g.field.every(x=>x.hits||x.dead),
   guarded=(g,i)=>i>=2&&!g.guards[i-2].dead,

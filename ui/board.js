@@ -12,46 +12,57 @@ const icons={
  drop:'M12 2C10 7 5 11 5 15A7 7 0 1 0 19 15C19 11 14 7 12 2Z'
 };
 function icon(k){return '<svg viewBox="0 0 24 24" class="'+k+'" aria-hidden="true"><path d="'+icons[k]+'"/></svg>'}
-for(const b of document.querySelectorAll('nav button'))b.innerHTML=icon(b.dataset.menu)+'<span>'+b.title+'</span>';
+function translateBoard(){
+ document.documentElement.lang=language;
+ document.title=tr('page.title',{game:tr('noun.title'),court:tr('noun.court')});
+ for(const el of document.querySelectorAll('[data-copy]'))el.textContent=tr(el.dataset.copy);
+ for(const el of document.querySelectorAll('[data-label]'))el.setAttribute('aria-label',tr(el.dataset.label));
+ for(const b of document.querySelectorAll('nav button')){
+  b.title=tr('nav.'+b.dataset.menu);
+  b.setAttribute('aria-label',b.title);
+  b.innerHTML=icon(b.dataset.menu)+'<span>'+escapeText(b.title)+'</span>';
+ }
+}
 function surface(x){
  const layer='<div class="plate"><div class="portrait"></div></div>';
  return layer+(x.race==='elf'?layer:'');
 }
 function vanguardHint(i){
- return i===2?'Slay the Dwarf to reveal this Vanguard immediately.':'Slay the Human to reveal this Vanguard immediately.';
+ return tr(i===2?'hint.dwarf':'hint.human');
 }
 function guardView(v,i){
  if(!v||v.dead)return '';
- const back='<button type="button" class="card veiled '+v.race+'" data-target="'+v.id+'" aria-label="Face-down '+v.race+' Vanguard" title="'+vanguardHint(i)+'">'+surface(v)+'<span class="seal">?</span></button>';
+ const back='<button type="button" class="card veiled '+v.race+'" data-target="'+v.id+'" aria-label="'+htmlText('board.hidden',{race:raceName(v.race)})+'" title="'+escapeText(vanguardHint(i))+'">'+surface(v)+'<span class="seal">?</span></button>';
  return '<div class="guard">'+(v.show?card(v):back)+'</div>';
 }
 function card(x){
  const t=!x.n,v=x.id[0]==='v',valid=g.pending?g.pending.ids.includes(x.id):ready(g,x,selected);
  const src=t?art.court[x.i]?.[x.rank]:x.src;
- return `<button data-target="${x.id}" aria-label="${nameOf(x)} ${x.dead?'slain':hp(x)-x.hits+' HP'}" class="card ${x.race} ${x.dead?'dead':''} ${x.angry?'angry':''} ${valid&&(selected||g.pending)?'valid':''}" style="--art:${artURL(src)}">
+ return `<button data-target="${x.id}" aria-label="${htmlText(x.dead?'board.dead':'board.alive',{enemy:cardName(identity(x)),hp:hp(x)-x.hits})}" class="card ${x.race} ${x.dead?'dead':''} ${x.angry?'angry':''} ${valid&&(selected||g.pending)?'valid':''}" style="--art:${artURL(src)}">
  ${surface(x)}
- <div class="caption">${x.dead?'Slain':v?'Vanguard':x.angry?'Enraged':''}
+ <div class="caption">${x.dead?htmlText('state.slain'):v?htmlText('noun.vanguard'):x.angry?htmlText('state.angry'):''}
  ${x.dead?'':`<div class="stats">${t?icon('sword')+' '+power[x.rank]+' <em>/</em> ':''}${icon('heart')} ${hp(x)-x.hits}</div>`}</div>
  </button>`;
 }
 function pile(grave){
  const n=grave?g.grave.length:g.deck.length;
- return `<button class="pile ${grave?'grave':''}" data-menu="${grave?'grave':'deck'}"><div>${icon(grave?'skull':'crown')}</div><span>${grave?'Graveyard':'Spawn'} <b>${n}</b></span></button>`;
+ return `<button class="pile ${grave?'grave':''}" data-menu="${grave?'grave':'deck'}"><div>${icon(grave?'skull':'crown')}</div><span data-short="${htmlText('noun.graveShort')}">${htmlText(grave?'noun.grave':'noun.spawn')} <b>${n}</b></span></button>`;
 }
 function paint(message){
  try{localStorage.setItem(key,JSON.stringify(g))}catch{}
  document.body.style.setProperty('--scene',artURL(g.environment));
- $('#battle').innerHTML='Battle '+String(g.turn).padStart(2,'0');
+ $('#battle').textContent=tr('board.turn',{turn:String(g.turn).padStart(2,'0')});
  $('#court').innerHTML=g.court.map((x,i)=>{
   const v=g.guards[i-2];
-  return '<div class="slot'+(v&&!v.dead?' protected':'')+'">'+(v?.trap.length?'<div class="trap">Held: '+v.trap.map(d=>'d'+d).join(' ')+'</div>':'')+card(x)+guardView(v,i)+'</div>';
+  return '<div class="slot'+(v&&!v.dead?' protected':'')+'">'+(v?.trap.length?'<div class="trap">'+htmlText('board.held',{dice:v.trap.map(dieName).join(' ')})+'</div>':'')+card(x)+guardView(v,i)+'</div>';
  }).join('');
- $('#field').innerHTML=pile(false)+g.field.map((x,i)=>'<div class="slot">'+card(x)+(pair(g,i)&&!g.pending&&selected!=='K'?`<button class="cleave" data-target="c${i}" title="Cleave both Thralls" aria-label="Cleave pair ${i+1}">${icon('cross')}</button>`:'')+'</div>').join('')+pile(true);
- $('#life').innerHTML=`<div>${icon('heart')} <strong>${g.hp}</strong> / ${rules.startingHP} HP</div><div class="meter">${Array.from({length:rules.startingHP},(_,i)=>'<i class="'+(i<g.hp?'full':'')+'"></i>').join('')}</div><small>${icon('crown')} ${4-living(g).length} / 4 Tyrants slain</small>`;
+ $('#field').innerHTML=pile(false)+g.field.map((x,i)=>'<div class="slot">'+card(x)+(pair(g,i)&&!g.pending&&selected!=='K'?`<button class="cleave" data-target="c${i}" title="${htmlText('board.cleave')}" aria-label="${htmlText('board.pair',{number:i+1})}">${icon('cross')}</button>`:'')+'</div>').join('')+pile(true);
+ $('#life').innerHTML=`<div>${icon('heart')} <strong>${g.hp}</strong> / ${rules.startingHP} ${htmlText('noun.hp')}</div><div class="meter">${Array.from({length:rules.startingHP},(_,i)=>'<i class="'+(i<g.hp?'full':'')+'"></i>').join('')}</div><small>${icon('crown')} ${htmlText('board.progress',{dead:g.court.length-living(g).length,total:g.court.length})}</small>`;
  renderArmory();
- $('#actions').innerHTML=`<button data-menu="rage" ${canRage(g)?'':'disabled'}>${icon('drop')} Blood Frenzy <small>−${frenzyCost(g)} HP</small></button><button class="gold" data-menu="end" ${g.pending?'disabled':''}>End Battle ${icon('cross')}</button>`;
- const tip=selected?'Choose a highlighted target for '+(selected==='K'?'the Kingslayer.':'d'+selected+'.'):g.history.length===1?'Drag a weapon onto a Thrall, or select a die and then a target.':g.history[0][1];
+ $('#actions').innerHTML=`<button data-menu="rage" ${canRage(g)?'':'disabled'}>${icon('drop')} ${htmlText('noun.frenzy')} <small>−${frenzyCost(g)} ${htmlText('noun.hp')}</small></button><button class="gold" data-menu="end" ${g.pending?'disabled':''}>${htmlText('board.end')} ${icon('cross')}</button>`;
+ const tip=selected?tr(selected==='K'?'hint.king':'hint.selected',{sides:selected}):
+   g.history.length===1?tr('hint.start'):logMessage(g.history[0][1]);
  const spent=![...weapons,'K'].some(d=>free(g,d));
- $('#status').textContent=g.pending?'Cleave rolled '+g.pending.r+'. Choose a highlighted Thrall.':message||(tip+(spent?' End battle to continue.':''));
+ $('#status').textContent=g.pending?tr('hint.pending',{roll:g.pending.r}):message||(spent?tr('hint.spent',{message:tip}):tip);
  if(g.phase!=='attack')phaseDialog();
 }

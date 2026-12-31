@@ -84,7 +84,7 @@ ol{list-style:none;padding:0;max-height:40vh;overflow:auto}li{padding:7px;border
  nav button{width:32px}h2{font-size:13px}
  main{gap:12px}#field{gap:6.8vw}#field .slot{width:calc(var(--w)*1.15)}
  .pile{position:absolute;top:64px;width:auto;margin:0;padding:3px}.pile:first-child{left:2vw}.pile:last-child{right:2vw}
- .pile>div{display:none}.pile span{margin:0;font-size:12px}.grave span{font-size:0}.grave span:before{content:'Grave';font-size:12px}.grave b{font-size:12px}
+ .pile>div{display:none}.pile span{margin:0;font-size:12px}.grave span{font-size:0}.grave span:before{content:attr(data-short);font-size:12px}.grave b{font-size:12px}
  main h2:first-child{margin:26px 0 3px} .cleave{left:calc(100% + 3.4vw);width:26px;font-size:13px}
  .caption{font-size:11px}.stats{font-size:13px}.rank{font-size:16px}.trap{font-size:10px}
  #status{font-size:15px;min-height:50px;display:grid;place-items:center}
@@ -100,3 +100,5 @@ ol{list-style:none;padding:0;max-height:40vh;overflow:auto}li{padding:7px;border
  :root{--w:92px}
  main{min-height:425px}
 }
+#language{font:inherit;color:inherit;background:#211814;border:1px solid #a7895a;padding:.25em .5em;border-radius:4px}
+dialog,.choice,#status{overflow-wrap:anywhere}

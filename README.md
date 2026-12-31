@@ -14,7 +14,7 @@ Open **index.html** in a browser. No installer, npm, server or art builder is ne
 | Shape a frame or position a Vanguard | styles/portraits.css |
 | Adjust spacing or mobile layouts | styles/layout.css and styles/portraits.css |
 | Change the roll animation or supply audio | config/presentation.js and ui/effects.js |
-| Change the printed rules | index.html → rules template |
+| Edit vocabulary, buttons, instructions, endings or the rulebook | [English catalog](locales/en.js) and [language guide](docs/language.md) |
 | Change combat, damage timing or recovery | engine/combat.js, phases.js or recovery.js |
 | Edit buttons, input or saved-game behavior | ui/dialogs.js and ui/interactions.js |
 
@@ -24,6 +24,7 @@ Open **tests.html** for the offline rules suite. It reads no art catalog or imag
 
     node tests/run.cjs         # same game rules, no browser
     node tests/interface.cjs   # reroll and decline actions
+    node tests/language.cjs    # catalog and placeholder checks
     node tests/artwork.cjs     # optional, advisory inventory check
 
 See [Workshop](docs/workshop.md) for art, sound and playtest examples. Cinzel's license is in assets/OFL.txt.
