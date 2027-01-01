@@ -60,8 +60,33 @@ test('Ascended hit is lethal and a final strike cannot award normal victory',g=>
 test('Mutual destruction is distinct from victory',g=>{
   g.court.slice(1).forEach(x=>x.dead=true);
   g.court[0].rank=3;
-  endBattle(g);fatal(g,'t0');
+  endBattle(g);
+  g.seed=1500; // A high d12 roll against the last Ascended Tyrant.
+  fatal(g,'t0');
   equal(g.phase,'sacrifice');
+});
+for(const result of [1,9,10,12]) test('Fatal Strike uses only one d12: '+result+' vs 10 HP',g=>{
+  g.phase='dying';
+  g.hp=0;
+  const original=roll;
+  const dice=[];
+  try{
+    roll=(_,sides)=>{dice.push(sides);return result};
+    fatal(g,'t0');
+  }finally{roll=original}
+  equal(dice.join(','),'12');
+  equal(!!g.court[0].dead,result>=10);
+  equal(g.history[0][1].data.roll,result);
+  equal(g.phase,'fallen');
+});
+test('Guarded targets and declining Fatal Strike consume no roll',g=>{
+  g.phase='dying';
+  const seed=g.seed;
+  fatal(g,'t2');
+  equal(g.phase,'dying');
+  fatal(g,null);
+  equal(g.phase,'defeat');
+  equal(g.seed,seed);
 });
 test('Slaying the last Tyrant normally wins',g=>{
   g.court.slice(1).forEach(x=>x.dead=true);

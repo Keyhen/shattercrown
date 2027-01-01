@@ -16,7 +16,11 @@ function logMessage(entry) {
   }
   if (args.weapon) args.weapon = dieName(args.weapon);
   if (args.dice) args.dice = args.dice.map(dieName).join(', ');
-  if (args.rolls) args.rolls = args.rolls.join(' + ');
+  // Saved battles from before the single-d12 rule still show their original rolls.
+  if (args.rolls) {
+    args.rolls = args.rolls.join(' + ');
+    return tr(entry.event==='fatalKill'?'log.legacyKill':'log.legacyMiss',args);
+  }
   if (args.race) args.race = raceName(args.race);
   return tr('log.'+entry.event,args);
 }

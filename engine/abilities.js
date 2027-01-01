@@ -8,9 +8,8 @@ function fatal(g,id){
   if(g.phase!=='dying')return;
   const x=living(g).find(t=>t.id===id&&!guarded(g,t.i));
   if(!x){if(!id)g.phase='defeat';return}
-  const dice=[...weapons.filter(d=>!g.guards.some(v=>v.trap.includes(d))),12];
-  const rolls=dice.map(d=>roll(g,d)),sum=rolls.reduce((a,b)=>a+b,0);
-  if(sum>=hp(x))x.dead=true;
-  note(g,x.dead?'fatalKill':'fatalMiss',{enemy:identity(x),rolls,sum});
+  const result=roll(g,12);
+  if(result>=hp(x))x.dead=true;
+  note(g,x.dead?'fatalKill':'fatalMiss',{enemy:identity(x),roll:result});
   g.phase=living(g).length?'fallen':'sacrifice';
 }

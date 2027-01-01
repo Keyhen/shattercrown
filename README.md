@@ -4,6 +4,8 @@ Open **index.html** in a browser. No installer, npm, server or art builder is ne
 
 ## Where to edit
 
+For publishing, see [GitHub Pages and Porkbun](docs/publishing.md). No build step or repository rename is needed.
+
 | I want to… | Start here |
 | --- | --- |
 | Replace an illustration | Replace its file under assets/, keeping the path and name |
